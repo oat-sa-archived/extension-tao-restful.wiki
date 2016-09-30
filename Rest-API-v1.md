@@ -3,6 +3,13 @@ Represent state transfer [version 1.0]
 
 - [REST](#rest)
     - [Restful usage](#restful-usage)
+    - [CRUD](#crud)
+        - [GET](#get)
+        - [POST](#post)
+        - [PUT](#put)
+        - [PATCH](#patch)
+        - [DELETE](#delete)
+        - [OPTIONS](#options)
     - [Filters](#filters)
         - [Filter](#filter-filter)
         - [Paginate](#paginate-filter)
@@ -10,24 +17,68 @@ Represent state transfer [version 1.0]
         - [Sort](#sort-filter)
     - [Restful response headers](#restful-headers)
     - [Restful life cycle](#restful-life-cycle)
-
+    - [Versioning](#versioning)
 - [Authentication](#authentication)
-
 - [Encoding](#encoding)
     - [JSON](#json-encoder)
     - [RDF](#rdf-encoder)
     - [XML](#xml-encoder)
-
 - [Router adapter](#router-adapter)
     - [Slim framework](#slim)
     - [Clearfw](#clearfw)
-
 - [Storage adapter](#storage-adapter)
     - [Array storage](#array-storage)
     - [RDF storage](#rdf-storage)
     - [QTI storage](#qti-storage)
 
 ## REST
+
+
+### CRUD
+
+Create, read, update, delete - the things which we have do with data.
+The REST approach is using HTTP as a protocol.
+
+HTTP | CRUD action | Collection : /orders| Instance : /orders/{id}
+-----|-------------|---------------------|------------------------
+GET | READ | Read a list of orders. 200 OK. | Read the detail of a single order. 200 OK.
+POST | CREATE | Create a new order. 201 Created. | –
+PUT | UPDATE | – | Full Update. 200 OK.
+PATCH | UPDATE | – | Partial Update. 200 OK.
+DELETE | DELETE | – | Delete order. 200 OK.
+
+###### GET
+
+Reading the collections of the data. Returns  
+_Identifier of the instance is_ **not** _required._    
+For more information see [Filters](#filters).
+
+Or read one instance of the data. Can be used with filter [Partial](#partial).
+
+###### POST
+
+Create new instance in the collection.
+_Identifier of the instance is_ **not** _required._  
+The resource URI and id are sent back in the header “_Location_” of the response.
+
+###### PUT
+
+**Full** update of the instance. That mean that all instance will be replaced with new data.
+All fields which not provided as attributes will be deleted.
+
+###### PATCH
+
+**Partial** update of the instance. That mean that will be updated only data that provided.
+All fields which not provided as attributes are left untouched. 
+
+###### DELETE
+
+Delete instance.
+
+###### OPTIONS
+
+It can be any additional information for Restful protocol for that instance or collection.
+
 
 ### Filters
 
@@ -240,9 +291,7 @@ id | title | type
 `"Accept-Range"` - `resource 50`
 
 
-***
-
-
 ## Restful life cycle
 
-Descriptions for the methods (get post put delete ...)
+### Versioning
+
